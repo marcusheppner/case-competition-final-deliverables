@@ -287,3 +287,32 @@ const CRITERIA = [
   { key: "fit", label: "Fit", hint: "5 = best match for the Sky's brand, fans and current partners" },
   { key: "practicality", label: "Practicality", hint: "5 = easiest to actually carry out" }
 ];
+
+// Gaps each team found in the Sky's current partner lineup.
+const TEAM_GAPS = {
+  1: {
+    approach: "Counted the Sky's current partners by category, then pitched the biggest open gaps tied to Chicago's tourism and music.",
+    gaps: ["Hotels (no partner, next to North America's busiest convention center)", "Music / streaming", "Healthcare and real estate also thin"],
+    crowded: ["Food & beverage (6)", "Media, telecom & ticketing (5)", "Financial services (4)"]
+  },
+  2: {
+    approach: "Sorted partners into over-, properly and under-represented categories, then matched brands to Chicago's biggest industries.",
+    gaps: ["Auto (0)", "Music & entertainment (0)", "Jewelry & accessories (0)", "Transit and technology also thin (1 each)"],
+    crowded: ["Food & beverage (4)"]
+  },
+  3: {
+    approach: "Grouped partners by category, then picked brands that match the Sky's mission and values: youth, physical activity and community building.",
+    gaps: ["Youth learning", "Injury care", "Community programs"],
+    crowded: []
+  }
+};
+
+// Market and league numbers the teams used to make their case.
+const MARKET_FACTS = [
+  { stat: "73%", text: "Increase in average WNBA game attendance, 2023 to 2026", team: 1 },
+  { stat: "$608M", text: "WNBA sponsor media value in the regular season, up 53.9% year over year", team: 2 },
+  { stat: "56.8M", text: "Visitors to Chicago in 2025, spending $21.5B", team: 1 },
+  { stat: "40%", text: "Of Sky ticket buyers come from outside Illinois", team: 1 },
+  { stat: "71%", text: "Of Sky ticket buyers are new to the WNBA", team: 1 },
+  { stat: "No. 4", text: "Chicago's rank among U.S. concert markets (about $367M gross)", team: 2 }
+];
