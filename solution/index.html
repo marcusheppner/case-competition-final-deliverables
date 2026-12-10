@@ -8,18 +8,84 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="tool.css">
 </head>
 <body>
-  <main>
+  <main class="wide">
     <header class="slide-head">
       <h1>Marcus Heppner</h1>
       <p class="course-label">BMIS 235 · Final Project</p>
     </header>
-    <h2 class="page-title">The solution</h2>
 
-    <div class="placeholder">
-      The tool goes here: all nine finalist recommendations, filters, where the teams agree and conflict, 1–5 ratings, and a ranked list you can save or send.
-    </div>
+    <h2 class="page-title">The solution: Chicago Sky Finalist Ideas</h2>
+    <p class="intro">All nine partner recommendations from the three case competition finalists in one place. Rate each idea on what matters to the Sky, and the list ranks itself.</p>
+
+    <ol class="steps">
+      <li><strong>Browse</strong> the nine ideas. Filter by finalist or category.</li>
+      <li><strong>Rate</strong> each idea 1–5 on cost, revenue potential, fit and practicality. 5 is always best.</li>
+      <li><strong>Save</strong> your ranked list at the bottom of the page.</li>
+    </ol>
+
+    <section class="panel">
+      <label for="reviewer">Your name (optional, shows on your saved list)</label>
+      <input id="reviewer" type="text" placeholder="e.g. Corporate Partnerships" autocomplete="name">
+    </section>
+
+    <section class="filters" aria-label="Filters">
+      <div class="filter-group">
+        <span class="filter-label">Finalist</span>
+        <div class="chips" id="team-filter"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Category</span>
+        <select id="cat-filter" aria-label="Category">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Show</span>
+        <select id="rated-filter" aria-label="Rated or not">
+          <option value="all">All ideas</option>
+          <option value="unrated">Not rated yet</option>
+          <option value="rated">Rated</option>
+        </select>
+      </div>
+      <p class="count" id="count"></p>
+    </section>
+
+    <section id="recs" class="recs" aria-live="polite"></section>
+
+    <section class="compare">
+      <div>
+        <h2 class="block-title agree">Where the teams agree</h2>
+        <div id="agreements"></div>
+      </div>
+      <div>
+        <h2 class="block-title conflict">Where the research conflicts</h2>
+        <div id="conflicts"></div>
+      </div>
+    </section>
+
+    <section class="ranked" id="ranked-section">
+      <h2 class="block-title">Your ranked list</h2>
+      <p class="muted" id="ranked-note"></p>
+      <div class="table-wrap">
+        <table id="ranked">
+          <thead>
+            <tr>
+              <th>#</th><th>Idea</th><th>Finalist</th>
+              <th>Cost</th><th>Revenue</th><th>Fit</th><th>Practicality</th><th>Score</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="save-csv">Save ranked list (spreadsheet)</button>
+        <button type="button" class="btn" id="save-pdf">Save as PDF / print</button>
+        <button type="button" class="btn ghost" id="reset">Clear all ratings</button>
+      </div>
+    </section>
 
     <a class="back" href="../">← Back to home</a>
   </main>
@@ -27,5 +93,8 @@
   <footer>
     <div class="inner">Marcus Heppner</div>
   </footer>
+
+  <script src="data.js"></script>
+  <script src="tool.js"></script>
 </body>
 </html>
