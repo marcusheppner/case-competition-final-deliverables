@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The solution | Marcus Heppner</title>
+  <title>Findings | Chicago Sky Finalist Ideas | Marcus Heppner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -18,44 +18,32 @@
     </header>
 
     <h2 class="page-title">The solution: Chicago Sky Finalist Ideas</h2>
-    <p class="intro">All nine partner recommendations from the three case competition finalists in one place. Rate each idea on what matters to the Sky, and the list ranks itself.</p>
+    <p class="intro">The three case competition finalists pitched nine partners. Start with what the teams found, look at each partner in detail, then rate and rank them.</p>
 
-    <ol class="steps">
-      <li><strong>Browse</strong> the nine ideas. Filter by finalist or category.</li>
-      <li><strong>Rate</strong> each idea 1–5 on cost, revenue potential, fit and practicality. 5 is always best.</li>
-      <li><strong>Save</strong> your ranked list at the bottom of the page.</li>
-    </ol>
+    <nav aria-label="Tool pages">
+      <ul class="tool-tabs">
+        <li><a href="./" aria-current="page"><span class="n">1</span> Findings</a></li>
+        <li><a href="partners/"><span class="n">2</span> Partners</a></li>
+        <li><a href="rate/"><span class="n">3</span> Rate &amp; rank</a></li>
+      </ul>
+    </nav>
 
-    <section class="panel">
-      <label for="reviewer">Your name (optional, shows on your saved list)</label>
-      <input id="reviewer" type="text" placeholder="e.g. Corporate Partnerships" autocomplete="name">
+    <section class="section">
+      <h2>The nine recommendations at a glance</h2>
+      <div class="table-wrap glance">
+        <table id="glance">
+          <thead><tr><th>Partner</th><th>Finalist</th><th>Category</th><th>Gap it fills</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </section>
 
-    <section class="filters" aria-label="Filters">
-      <div class="filter-group">
-        <span class="filter-label">Finalist</span>
-        <div class="chips" id="team-filter"></div>
-      </div>
-      <div class="filter-group">
-        <span class="filter-label">Category</span>
-        <select id="cat-filter" aria-label="Category">
-          <option value="all">All categories</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <span class="filter-label">Show</span>
-        <select id="rated-filter" aria-label="Rated or not">
-          <option value="all">All ideas</option>
-          <option value="unrated">Not rated yet</option>
-          <option value="rated">Rated</option>
-        </select>
-      </div>
-      <p class="count" id="count"></p>
+    <section class="section">
+      <h2>What each team found</h2>
+      <div class="team-cols" id="team-cols"></div>
     </section>
 
-    <section id="recs" class="recs" aria-live="polite"></section>
-
-    <section class="compare">
+    <section class="compare section">
       <div>
         <h2 class="block-title agree">Where the teams agree</h2>
         <div id="agreements"></div>
@@ -66,28 +54,15 @@
       </div>
     </section>
 
-    <section class="ranked" id="ranked-section">
-      <h2 class="block-title">Your ranked list</h2>
-      <p class="muted" id="ranked-note"></p>
-      <div class="table-wrap">
-        <table id="ranked">
-          <thead>
-            <tr>
-              <th>#</th><th>Idea</th><th>Finalist</th>
-              <th>Cost</th><th>Revenue</th><th>Fit</th><th>Practicality</th><th>Score</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <div class="actions">
-        <button type="button" class="btn primary" id="save-csv">Save ranked list (spreadsheet)</button>
-        <button type="button" class="btn" id="save-pdf">Save as PDF / print</button>
-        <button type="button" class="btn ghost" id="reset">Clear all ratings</button>
-      </div>
+    <section class="section">
+      <h2>The numbers behind the pitches</h2>
+      <div class="stats" id="stats"></div>
     </section>
 
-    <a class="back" href="../">← Back to home</a>
+    <div class="next">
+      <a class="back" href="../">← Back to home</a>
+      <a class="btn primary" href="partners/">Next: the partners →</a>
+    </div>
   </main>
 
   <footer>
@@ -95,6 +70,41 @@
   </footer>
 
   <script src="data.js"></script>
-  <script src="tool.js"></script>
+  <script src="common.js"></script>
+  <script>
+    $("#glance tbody").innerHTML = RECS.map((r) => `<tr>
+      <td><a href="partners/#${r.id}">${esc(r.brand)}</a></td>
+      <td>${esc(TEAMS[r.team].label)}</td>
+      <td>${esc(r.category)}</td>
+      <td>${esc(r.gap)}</td>
+    </tr>`).join("");
+
+    $("#team-cols").innerHTML = [1, 2, 3].map((n) => {
+      const t = TEAMS[n], g = TEAM_GAPS[n];
+      const picks = RECS.filter((r) => r.team === n)
+        .map((r) => `<a class="linkchip" href="partners/#${r.id}">${esc(r.brand)}</a>`).join("");
+      return `<div class="team-col">
+        <h3>${esc(t.label)}</h3>
+        <p class="members">${esc(t.members)}</p>
+        <p>${esc(g.approach)}</p>
+        <h4>Gaps they found</h4>${listHTML(g.gaps)}
+        ${g.crowded.length ? `<h4>Already crowded</h4>${listHTML(g.crowded)}` : ""}
+        <h4>Their picks</h4><div class="picks">${picks}</div>
+      </div>`;
+    }).join("");
+
+    const note = (n, kind) => {
+      const chips = (n.recs || []).map((id) => `<a class="linkchip" href="partners/#${id}">${esc(recById(id).brand)} →</a>`).join("");
+      return `<div class="note ${kind}"><h3>${esc(n.title)}</h3><p>${esc(n.detail)}</p>${chips}</div>`;
+    };
+    $("#agreements").innerHTML = AGREEMENTS.map((n) => note(n, "agree")).join("");
+    $("#conflicts").innerHTML = CONFLICTS.map((n) => note(n, "conflict")).join("");
+
+    $("#stats").innerHTML = MARKET_FACTS.map((f) => `<div class="stat">
+      <div class="big">${esc(f.stat)}</div>
+      <p>${esc(f.text)}</p>
+      <span class="src">From ${esc(TEAMS[f.team].label)}'s deck</span>
+    </div>`).join("");
+  </script>
 </body>
 </html>

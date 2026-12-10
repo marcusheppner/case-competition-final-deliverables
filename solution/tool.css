@@ -216,3 +216,103 @@ tr.top td { background: #FFF6CC; }
   body { background: #fff; }
   .ranked { border: 0; padding: 0; }
 }
+
+/* ---------- Tool tabs (Findings / Partners / Rate & rank) ---------- */
+.tool-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.tool-tabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 2px solid var(--sky-blue);
+  background: var(--white);
+  color: var(--sky-black);
+  font-weight: 700;
+  text-decoration: none;
+}
+.tool-tabs a .n {
+  display: inline-grid; place-items: center;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--tint); font-size: 0.85rem;
+}
+.tool-tabs a[aria-current="page"] { background: var(--sky-black); border-color: var(--sky-black); color: var(--sky-yellow); }
+.tool-tabs a[aria-current="page"] .n { background: var(--sky-yellow); color: var(--sky-black); }
+.tool-tabs a:hover:not([aria-current]) { background: var(--sky-yellow); }
+
+.section { margin: 0 0 34px; }
+.section > h2 { font-size: 1.3rem; margin: 0 0 12px; }
+
+.next {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  margin-top: 10px;
+}
+.next a { text-decoration: none; }
+
+/* Findings: at a glance */
+.glance td a { font-weight: 700; color: var(--sky-blue-dark); }
+.glance { background: var(--white); border-radius: var(--radius); overflow: hidden; }
+
+/* Findings: team columns */
+.team-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.team-col {
+  background: var(--white); border: 1px solid var(--line); border-top: 6px solid var(--sky-black);
+  border-radius: var(--radius); padding: 16px 18px;
+}
+.team-col h3 { margin: 0 0 2px; }
+.team-col .members { margin: 0 0 10px; }
+.team-col h4 { margin: 12px 0 4px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.team-col ul { margin: 0; padding-left: 18px; }
+.team-col li { font-size: 0.93rem; margin: 2px 0; }
+.team-col .picks { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Findings: stat tiles */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.stat {
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; border-left: 6px solid var(--sky-yellow);
+}
+.stat .big { font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+.stat p { margin: 4px 0 6px; font-size: 0.92rem; }
+.stat .src { font-size: 0.78rem; color: #5A6775; }
+
+/* Partners page: everything visible */
+.rec .detail-cols { margin-top: 14px; }
+.rate-link {
+  display: inline-block; margin-top: 14px; font-weight: 800; text-decoration: none;
+  color: var(--sky-black); background: var(--sky-yellow); padding: 8px 14px; border-radius: 10px;
+}
+
+/* Rate page: compact rows */
+.rate-row {
+  background: var(--white); border: 1px solid var(--line); border-left: 6px solid var(--sky-blue);
+  border-radius: var(--radius); padding: 16px 18px; scroll-margin-top: 90px;
+  display: grid; grid-template-columns: minmax(240px, 1fr) minmax(320px, 1.1fr); gap: 18px;
+}
+.rate-row.flash { box-shadow: 0 0 0 4px var(--sky-yellow); }
+.rate-row h3 { margin: 0; font-size: 1.2rem; }
+.rate-row .summary { margin: 8px 0 6px; font-size: 0.95rem; }
+.rate-row .acts { margin: 0; padding-left: 18px; font-size: 0.9rem; color: #3B4A5A; }
+.rate-row .acts-title { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin: 8px 0 2px; }
+.rate-row .more { display: inline-block; margin-top: 8px; font-size: 0.88rem; font-weight: 700; color: var(--sky-blue-dark); }
+.rate-row .flag-mini { margin-top: 6px; font-size: 0.82rem; background: #FFF6CC; padding: 4px 8px; border-radius: 6px; display: inline-block; }
+.rate-side .rating { margin: 0; border: 0; padding: 0; }
+.rate-side .crit { grid-template-columns: 130px auto; }
+.rate-side .crit-hint { display: none; }
+.rate-side .score-badge { display: inline-block; margin-bottom: 8px; }
+.legend { font-size: 0.88rem; color: #3B4A5A; margin: -6px 0 14px; }
+.legend strong { color: var(--sky-black); }
+
+@media (max-width: 760px) {
+  .rate-row { grid-template-columns: 1fr; }
+}
+@media print {
+  .tool-tabs, .legend, .rate-list { display: none !important; }
+}

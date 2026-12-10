@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rate &amp; rank | Chicago Sky Finalist Ideas | Marcus Heppner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../tool.css">
+</head>
+<body>
+  <main class="wide">
+    <header class="slide-head">
+      <h1>Marcus Heppner</h1>
+      <p class="course-label">BMIS 235 · Final Project</p>
+    </header>
+
+    <h2 class="page-title">The solution: Chicago Sky Finalist Ideas</h2>
+    <p class="intro">Rate each partner 1–5 on the four criteria. Your ranked list builds itself at the bottom, ready to save.</p>
+
+    <nav aria-label="Tool pages">
+      <ul class="tool-tabs">
+        <li><a href="../"><span class="n">1</span> Findings</a></li>
+        <li><a href="../partners/"><span class="n">2</span> Partners</a></li>
+        <li><a href="./" aria-current="page"><span class="n">3</span> Rate &amp; rank</a></li>
+      </ul>
+    </nav>
+
+    <p class="legend"><strong>5 is always best.</strong> Cost: 5 = cheapest for the Sky. Revenue potential: 5 = most likely to bring in money. Fit: 5 = best match for the Sky's brand, fans and current partners. Practicality: 5 = easiest to carry out.</p>
+
+    <section class="panel">
+      <label for="reviewer">Your name (optional, shows on your saved list)</label>
+      <input id="reviewer" type="text" placeholder="e.g. Corporate Partnerships" autocomplete="name">
+    </section>
+
+    <section class="filters" aria-label="Filters">
+      <div class="filter-group">
+        <span class="filter-label">Show</span>
+        <select id="rated-filter" aria-label="Rated or not">
+          <option value="all">All partners</option>
+          <option value="unrated">Not rated yet</option>
+          <option value="rated">Rated</option>
+        </select>
+      </div>
+      <p class="count" id="count"></p>
+    </section>
+
+    <section id="rows" class="recs rate-list" aria-live="polite"></section>
+
+    <section class="ranked" id="ranked-section" style="margin-top:28px">
+      <h2 class="block-title">Your ranked list</h2>
+      <p class="muted" id="ranked-note"></p>
+      <div class="table-wrap">
+        <table id="ranked">
+          <thead>
+            <tr><th>#</th><th>Partner</th><th>Finalist</th><th>Cost</th><th>Revenue</th><th>Fit</th><th>Practicality</th><th>Score</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="save-csv">Save ranked list (spreadsheet)</button>
+        <button type="button" class="btn" id="save-pdf">Save as PDF / print</button>
+        <button type="button" class="btn ghost" id="reset">Clear all ratings</button>
+      </div>
+    </section>
+
+    <div class="next" style="margin-top:24px">
+      <a class="back" href="../partners/">← Back to partners</a>
+      <a class="back" href="../../">← Back to home</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="inner">Marcus Heppner</div>
+  </footer>
+
+  <script src="../data.js"></script>
+  <script src="../common.js"></script>
+  <script src="rate.js"></script>
+</body>
+</html>
