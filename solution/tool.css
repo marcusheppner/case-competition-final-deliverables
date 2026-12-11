@@ -416,8 +416,4 @@ th .tip { border-bottom-color: var(--sky-yellow); }
 html.sky .sky-only { display: block; }
 html.sky .class-only { display: none !important; }
 
-/* Findings: scope strip under the title */
-.glance-strip { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: -8px 0 14px; font-size: 1.05rem; color: #3B4A5A; }
-.glance-strip strong { font-size: 1.6rem; color: var(--sky-black); margin-right: 2px; }
-.glance-strip .dot { color: var(--sky-yellow); font-weight: 800; font-size: 1.4rem; }
 .agree-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }

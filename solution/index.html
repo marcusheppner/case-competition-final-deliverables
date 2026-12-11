@@ -26,7 +26,6 @@
     </header>
 
     <h2 class="page-title class-only">The solution: Chicago Sky Finalist Ideas</h2>
-    <div class="glance-strip" id="glance-strip"></div>
     <p class="intro">The three case competition finalists pitched nine partners. Read the key takeaways, review each partner and its activations, then rate and rank them. Takes about 10 minutes.</p>
 
     <nav aria-label="Tool pages">
@@ -68,11 +67,6 @@
   <script src="common.js"></script>
   <script>
     renderTabs("findings", "");
-    $("#glance-strip").innerHTML = [
-      [Object.keys(TEAMS).length, "finalists"],
-      [RECS.length, "partners"],
-      [new Set(RECS.map((r) => r.category)).size, "categories"]
-    ].map(([n, l]) => `<span><strong>${n}</strong> ${l}</span>`).join('<span class="dot">·</span>');
     $("#glance tbody").innerHTML = RECS.map((r) => `<tr>
       <td><a href="partners/#${r.id}">${esc(r.brand)}</a></td>
       <td>${esc(r.category)}</td>
