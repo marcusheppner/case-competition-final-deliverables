@@ -136,7 +136,7 @@
   });
 
   // ----- ranked list -----
-  $("#ranked-head").innerHTML = `<th>#</th><th>Partner</th><th>Finalist</th>` +
+  $("#ranked-head").innerHTML = `<th>#</th><th>Partner</th>` +
     CRITERIA.map((c) => `<th>${critTip(c, c.short)}</th>`).join("") +
     `<th>Score</th><th>Activations kept</th>`;
 
@@ -150,7 +150,7 @@
   function renderRanked() {
     const rows = rankedRows();
     const body = $("#ranked tbody");
-    const cols = CRITERIA.length + 5;
+    const cols = CRITERIA.length + 4;
     if (!rows.length) {
       body.innerHTML = `<tr><td colspan="${cols}">Rate at least one partner to start your ranked list.</td></tr>`;
       $("#ranked-note").textContent = "Score = the average of the criteria you've rated. 5 is best.";
@@ -161,7 +161,7 @@
       const cells = CRITERIA.map((c) => `<td>${typeof rt[c.key] === "number" ? rt[c.key] : "–"}</td>`).join("");
       return `<tr class="${i < 3 ? "top" : ""}">
         <td>${i + 1}</td><td><a class="linkchip" href="#${x.r.id}">${esc(x.r.brand)}</a></td>
-        <td>${esc(TEAMS[x.r.team].label)}</td>${cells}
+        ${cells}
         <td class="score">${fmt(x.s)}</td><td>${keptText(x.r)}</td></tr>`;
     }).join("");
     const partial = rows.filter((x) => x.n < CRITERIA.length).length;
@@ -178,12 +178,12 @@
   $("#save-csv").addEventListener("click", () => {
     const rows = rankedRows();
     if (!rows.length) { $("#ranked-note").textContent = "Rate at least one partner first."; return; }
-    const head = ["Rank", "Partner", "Finalist", "Category", ...CRITERIA.map((c) => c.label), "Score", "Activations kept", "Rationale"];
+    const head = ["Rank", "Partner", "Category", ...CRITERIA.map((c) => c.label), "Score", "Activations kept", "Rationale"];
     const lines = [head.join(",")];
     rows.forEach((x, i) => {
       const rt = state.ratings[x.r.id];
       const keptNames = (rt.keep || []).map((k) => x.r.activations[k]).join("; ");
-      lines.push([i + 1, x.r.brand, TEAMS[x.r.team].label, x.r.category, ...CRITERIA.map((c) => rt[c.key]), x.s.toFixed(2), keptNames, rt.note || ""].map(csvCell).join(","));
+      lines.push([i + 1, x.r.brand, x.r.category, ...CRITERIA.map((c) => rt[c.key]), x.s.toFixed(2), keptNames, rt.note || ""].map(csvCell).join(","));
     });
     const who = `Rated by: ${state.reviewer || "(not given)"}`;
     const csv = `Chicago Sky Finalist Ideas - ranked list\n${csvCell(who)}\nSaved: ${new Date().toLocaleString()}\n\n` + lines.join("\n");
