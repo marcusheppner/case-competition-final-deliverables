@@ -18,15 +18,9 @@
     </header>
 
     <h2 class="page-title">The solution: Chicago Sky Finalist Ideas</h2>
-    <p class="intro">Each partner as the finalists pitched it: why they chose it, what the activations would look like, and the risks they flagged.</p>
+    <p class="intro">Each partner as the finalists pitched it: why they chose it and the research behind it.</p>
 
-    <nav aria-label="Tool pages">
-      <ul class="tool-tabs">
-        <li><a href="../"><span class="n">1</span> Findings</a></li>
-        <li><a href="./" aria-current="page"><span class="n">2</span> Partners</a></li>
-        <li><a href="../rate/"><span class="n">3</span> Rate &amp; rank</a></li>
-      </ul>
-    </nav>
+    <nav aria-label="Tool pages"><ul class="tool-tabs" id="tool-tabs"></ul></nav>
 
     <section class="filters" aria-label="Filters">
       <div class="filter-group">
@@ -35,9 +29,7 @@
       </div>
       <div class="filter-group">
         <span class="filter-label">Category</span>
-        <select id="cat-filter" aria-label="Category">
-          <option value="all">All categories</option>
-        </select>
+        <select id="cat-filter" aria-label="Category"><option value="all">All categories</option></select>
       </div>
       <p class="count" id="count"></p>
     </section>
@@ -46,60 +38,48 @@
 
     <div class="next" style="margin-top:24px">
       <a class="back" href="../">← Back to findings</a>
-      <a class="btn primary" href="../rate/">Next: rate &amp; rank →</a>
+      <a class="btn primary" href="../activations/">Next: activations →</a>
     </div>
     <a class="back" href="../../">← Back to home</a>
   </main>
 
-  <footer>
-    <div class="inner">Marcus Heppner</div>
-  </footer>
+  <footer><div class="inner">Marcus Heppner</div></footer>
 
   <script src="../data.js"></script>
   <script src="../common.js"></script>
   <script>
-    const filters = { team: "all", category: "all" };
-
-    const teamWrap = $("#team-filter");
-    teamWrap.innerHTML = [["all", "All"], ["1", "Finalist 1"], ["2", "Finalist 2"], ["3", "Finalist 3"]]
-      .map(([v, l]) => `<button type="button" class="chip" data-team="${v}" aria-pressed="${v === "all"}">${l}</button>`).join("");
-    teamWrap.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-team]");
-      if (!b) return;
-      filters.team = b.dataset.team;
-      teamWrap.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.team === filters.team));
-      render();
-    });
-    const cat = $("#cat-filter");
-    CATEGORIES.forEach((c) => cat.insertAdjacentHTML("beforeend", `<option value="${esc(c)}">${esc(c)}</option>`));
-    cat.addEventListener("change", () => { filters.category = cat.value; render(); });
+    renderTabs("partners", "../");
 
     function card(r) {
       const t = TEAMS[r.team];
+      const stats = r.stats.length
+        ? `<div class="mini-stats">${r.stats.map((s) => `<div class="mini-stat"><div class="big">${esc(s.stat)}</div><p>${esc(s.text)}</p></div>`).join("")}</div>`
+        : `<p class="muted none">No specific numbers in the deck.</p>`;
       return `<article class="rec" id="rec-${r.id}">
         <h3>${esc(r.brand)}</h3>
         <div class="meta"><span class="tag team">${esc(t.label)}</span><span class="tag">${esc(r.category)}</span></div>
         <p class="members">${esc(t.members)}</p>
         <p class="summary">${esc(r.summary)}</p>
         <p class="gap"><strong>Gap it fills:</strong> ${esc(r.gap)}</p>
-        <div class="detail-cols">
-          <div><h4>Why this partner</h4>${listHTML(r.why)}</div>
-          <div><h4>Activation ideas</h4>${listHTML(r.activations)}</div>
-          <div><h4>Risks the team flagged</h4>${r.risks.length ? listHTML(r.risks) : `<p class="muted" style="margin:0">None listed in the deck.</p>`}</div>
+        <div class="block"><h4>Key numbers</h4>${stats}</div>
+        <div class="two-col">
+          <div class="block"><h4>Why this partner</h4>${listHTML(r.why)}</div>
+          <div class="block"><h4>Partner risks</h4>${riskListHTML(r.partnerRisks)}</div>
         </div>
-        <a class="rate-link" href="../rate/#${r.id}">Rate ${esc(r.brand)} →</a>
+        <div class="card-links">
+          <a class="rate-link" href="../rate/#${r.id}">Rate ${esc(r.brand)} →</a>
+          <a class="more" href="../activations/#${r.id}">See the activations →</a>
+        </div>
       </article>`;
     }
 
-    function render() {
-      const list = RECS.filter((r) =>
-        (filters.team === "all" || String(r.team) === filters.team) &&
-        (filters.category === "all" || r.category === filters.category));
+    function render(f) {
+      const list = RECS.filter((r) => matches(r, f));
       $("#recs").innerHTML = list.length ? list.map(card).join("") : `<p class="placeholder">No partners match these filters.</p>`;
       $("#count").textContent = `Showing ${list.length} of ${RECS.length} partners`;
     }
 
-    render();
+    render(setupFilters(render));
     flashTarget("rec-");
     window.addEventListener("hashchange", () => flashTarget("rec-"));
   </script>

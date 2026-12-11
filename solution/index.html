@@ -18,14 +18,10 @@
     </header>
 
     <h2 class="page-title">The solution: Chicago Sky Finalist Ideas</h2>
-    <p class="intro">The three case competition finalists pitched nine partners. Start with what the teams found, look at each partner in detail, then rate and rank them.</p>
+    <p class="intro">The three case competition finalists pitched nine partners. Start with what the teams found, look at each partner and its activations, then rate and rank them.</p>
 
     <nav aria-label="Tool pages">
-      <ul class="tool-tabs">
-        <li><a href="./" aria-current="page"><span class="n">1</span> Findings</a></li>
-        <li><a href="partners/"><span class="n">2</span> Partners</a></li>
-        <li><a href="rate/"><span class="n">3</span> Rate &amp; rank</a></li>
-      </ul>
+      <ul class="tool-tabs" id="tool-tabs"></ul>
     </nav>
 
     <section class="section">
@@ -48,11 +44,6 @@
       <div class="agree-grid" id="agreements"></div>
     </section>
 
-    <section class="section">
-      <h2>The numbers behind the pitches</h2>
-      <div class="stats" id="stats"></div>
-    </section>
-
     <div class="next">
       <a class="back" href="../">← Back to home</a>
       <a class="btn primary" href="partners/">Next: the partners →</a>
@@ -66,6 +57,7 @@
   <script src="data.js"></script>
   <script src="common.js"></script>
   <script>
+    renderTabs("findings", "");
     $("#glance tbody").innerHTML = RECS.map((r) => `<tr>
       <td><a href="partners/#${r.id}">${esc(r.brand)}</a></td>
       <td>${esc(r.category)}</td>
@@ -93,11 +85,6 @@
     };
     $("#agreements").innerHTML = AGREEMENTS.map((n) => note(n, "agree")).join("");
 
-    $("#stats").innerHTML = MARKET_FACTS.map((f) => `<div class="stat">
-      <div class="big">${esc(f.stat)}</div>
-      <p>${esc(f.text)}</p>
-      <span class="src">From ${esc(TEAMS[f.team].label)}'s deck</span>
-    </div>`).join("");
   </script>
 </body>
 </html>

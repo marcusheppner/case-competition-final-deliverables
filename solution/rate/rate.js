@@ -1,5 +1,6 @@
 // Rate & rank page: 1–5 ratings, ranked list, saving.
 (function () {
+  renderTabs("rate", "../");
   const state = loadState();
   let ratedFilter = "all";
 
@@ -32,7 +33,7 @@
         <p class="summary">${esc(r.summary)}</p>
         <p class="acts-title">Activation ideas</p>
         <ul class="acts">${r.activations.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
-        <a class="more" href="../partners/#${r.id}">Full pitch, reasons and risks →</a>
+        <span class="card-links" style="margin-top:8px"><a class="more" href="../partners/#${r.id}">Why this partner →</a><a class="more" href="../activations/#${r.id}">Activation details →</a></span>
       </div>
       <div class="rate-side">
         <div class="score-badge ${s != null ? "rated" : ""}" id="badge-${r.id}">

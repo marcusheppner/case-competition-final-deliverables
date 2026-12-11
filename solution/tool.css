@@ -322,3 +322,30 @@ tr.top td { background: #FFF6CC; }
 .agree-grid .note { margin: 0; }
 
 .linkchip { white-space: nowrap; display: inline-block; }
+
+/* Risks with team responses */
+.risks { margin: 0; padding-left: 18px; }
+.risks li { margin: 6px 0; font-size: 0.93rem; }
+.response {
+  margin-top: 4px; padding: 6px 10px; background: var(--tint);
+  border-left: 3px solid var(--sky-blue); border-radius: 6px; font-size: 0.9rem;
+}
+.response span { font-weight: 700; color: var(--sky-blue-dark); }
+.none { margin: 0; font-size: 0.92rem; }
+
+/* Partner numbers */
+.mini-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 6px 0 4px; }
+.mini-stat { background: var(--tint); border-radius: 10px; padding: 10px 12px; border-left: 4px solid var(--sky-yellow); }
+.mini-stat .big { font-size: 1.35rem; font-weight: 800; line-height: 1.1; }
+.mini-stat p { margin: 2px 0 0; font-size: 0.86rem; }
+.block { margin-top: 16px; }
+.block h4 { margin: 0 0 6px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.block ul { margin: 0; padding-left: 18px; }
+.block li { margin: 3px 0; font-size: 0.95rem; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.card-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+.card-links .rate-link { margin-top: 0; }
+.card-links .more { margin-top: 0; }
+.acts-big li { font-size: 1rem; margin: 6px 0; }
+
+.more { font-weight: 700; color: var(--sky-blue-dark); }
