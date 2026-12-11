@@ -2,9 +2,9 @@
 // Each recommendation lists what the team said; nothing here is new research.
 
 const TEAMS = {
-  1: { label: "Finalist 1", members: "Noah Gaudiano, Matt Parker, Drew Stampfl" },
-  2: { label: "Finalist 2", members: "Norah White, Bella Jasso" },
-  3: { label: "Finalist 3", members: "Daphne Van Wey, Ella Firth, Alex Yousoofian" }
+  1: { label: "Finalist 1", members: "Noah Gaudiano, Matt Parker, Drew Stampfl", slides: "slides/finalist-1.pdf" },
+  2: { label: "Finalist 2", members: "Norah White, Bella Jasso", slides: null },
+  3: { label: "Finalist 3", members: "Daphne Van Wey, Ella Firth, Alex Yousoofian", slides: "slides/finalist-3.pdf" }
 };
 
 const CATEGORIES = [
@@ -288,24 +288,6 @@ const CRITERIA = [
   { key: "practicality", label: "Practicality", hint: "5 = easiest to actually carry out" }
 ];
 
-// Gaps each team found in the Sky's current partner lineup.
-const TEAM_GAPS = {
-  1: {
-    approach: "Counted the Sky's current partners by category, then pitched the biggest open gaps tied to Chicago's tourism and music.",
-    gaps: ["Hotels (no partner, next to North America's busiest convention center)", "Music / streaming", "Healthcare and real estate also thin"],
-    crowded: ["Food & beverage (6)", "Media, telecom & ticketing (5)", "Financial services (4)"]
-  },
-  2: {
-    approach: "Sorted partners into over-, properly and under-represented categories, then matched brands to Chicago's biggest industries.",
-    gaps: ["Auto (0)", "Music & entertainment (0)", "Jewelry & accessories (0)", "Transit and technology also thin (1 each)"],
-    crowded: ["Food & beverage (4)"]
-  },
-  3: {
-    approach: "Grouped partners by category, then picked brands that match the Sky's mission and values: youth, physical activity and community building.",
-    gaps: ["Youth learning", "Injury care", "Community programs"],
-    crowded: []
-  }
-};
 
 // Market and league numbers the teams used to make their case.
 const MARKET_FACTS = [
