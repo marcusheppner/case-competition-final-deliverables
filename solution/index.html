@@ -32,7 +32,7 @@
       <h2>The nine recommendations at a glance</h2>
       <div class="table-wrap glance">
         <table id="glance">
-          <thead><tr><th>Partner</th><th>Finalist</th><th>Category</th><th>Gap it fills</th></tr></thead>
+          <thead><tr><th>Partner</th><th>Category</th><th>Gap it fills</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -68,7 +68,6 @@
   <script>
     $("#glance tbody").innerHTML = RECS.map((r) => `<tr>
       <td><a href="partners/#${r.id}">${esc(r.brand)}</a></td>
-      <td>${esc(TEAMS[r.team].label)}</td>
       <td>${esc(r.category)}</td>
       <td>${esc(r.gap)}</td>
     </tr>`).join("");
