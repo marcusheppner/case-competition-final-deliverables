@@ -1,5 +1,6 @@
 // Content pulled from the three finalist decks (Chicago Sky x GSCG Case Competition, Fall 2026).
-// Each recommendation lists what the team said; nothing here is new research.
+// Everything here is what the teams presented; nothing is new research.
+// risk objects: { risk, response } — response is the team's own answer, left out when they gave none.
 
 const TEAMS = {
   1: { label: "Finalist 1", members: "Noah Gaudiano, Matt Parker, Drew Stampfl", slides: "slides/finalist-1.pdf" },
@@ -26,23 +27,30 @@ const RECS = [
     gap: "Hotels (no current hotel partner)",
     summary: "Chicago-headquartered hotel company whose Hyatt Regency McCormick Place connects to Wintrust Arena by an indoor skybridge.",
     why: [
-      "About a 4-minute indoor walk from the hotel to the arena",
+      "Hyatt is headquartered in Chicago and has a property attached to the Sky's arena",
       "Hyatt has no women's basketball partnership anywhere in its portfolio",
-      "66M World of Hyatt members",
-      "40% of Sky ticket buyers come from outside Illinois",
       "Chicago had record hotel revenue in 2025, with summer bookings during the Sky's season"
+    ],
+    stats: [
+      { stat: "66M", text: "World of Hyatt loyalty members" },
+      { stat: "40%", text: "of Sky ticket buyers come from outside Illinois" },
+      { stat: "4 min", text: "indoor skybridge walk from the hotel to Wintrust Arena" },
+      { stat: "3M", text: "visitors a year at McCormick Place, next door to the arena" }
+    ],
+    partnerRisks: [
+      { risk: "Has to drive enough bookings, revenue and exposure to justify the cost", response: "40% of Sky ticket buyers come from out of state, so they need rooms." },
+      { risk: "Fan engagement and package demand rise and fall with how the team plays", response: "A young core plus two 2027 first-round picks points to growth, and the convention center next door offsets the off-season." }
     ],
     activations: [
       "Game-day packages pairing rooms with tickets and VIP access",
-      "\"Sky Stay\" room keys, court and courtside signage, game-day social posts",
+      "\"Sky Stay\" co-branded room keys",
+      "Court and courtside signage, plus game-day social posts",
       "Player appearances, fan events and co-branded campaigns"
     ],
-    risks: [
-      "Has to drive enough bookings and exposure to justify the cost",
-      "Big conventions next door could limit Hyatt's game-night rooms",
-      "Package demand rises and falls with how the team is playing"
+    activationRisks: [
+      { risk: "Big conventions near Wintrust could limit Hyatt's game-night rooms", response: "A full hotel still puts Hyatt in the black." }
     ],
-    themes: ["gameday", "outoftown"]
+    examples: []
   },
   {
     id: "spotify",
@@ -54,20 +62,25 @@ const RECS = [
     why: [
       "Spotify wants to reach young women, the Sky's core fans",
       "Spotify is expanding into sports, starting with the NY Liberty in 2026",
-      "Chicago is the third-largest U.S. market and the birthplace of house music",
-      "71% of Sky ticket buyers are new to the WNBA"
+      "Chicago is a music city and the birthplace of house music"
+    ],
+    stats: [
+      { stat: "No. 3", text: "Chicago's rank among U.S. markets, the next step after New York" },
+      { stat: "71%", text: "of Sky ticket buyers are new to the WNBA" }
+    ],
+    partnerRisks: [
+      { risk: "Limited track record: the Liberty is Spotify's only team deal", response: "That deal is the model the team points to." },
+      { risk: "Careful spending: a second team has to add something New York doesn't", response: "The Chicago music angle is what Chicago adds." },
+      { risk: "Young roster still on the rise", response: "Lead with the market and the team's growth." }
     ],
     activations: [
       "Spotify branding on signage, screens and the court at Wintrust Arena",
       "Player-curated Sky playlists featuring Chicago artists",
-      "A Chicago house music night at one home game, plus \"Sky Sounds\" merch"
+      "A Chicago house music night at one home game",
+      "\"Sky Sounds\" merch"
     ],
-    risks: [
-      "Spotify's only team deal so far is the Liberty",
-      "A second team has to add something New York doesn't (the Chicago music angle)",
-      "Young roster, so the pitch leans on the market and growth"
-    ],
-    themes: ["music", "women"]
+    activationRisks: [],
+    examples: ["Spotify x NY Liberty (2026)"]
   },
   {
     id: "ley",
@@ -78,18 +91,29 @@ const RECS = [
     summary: "Chicago restaurant group with 65 local concepts, positioned as the Sky's official restaurant partner.",
     why: [
       "Described by the team as the largest privately held restaurant group in the country",
-      "65 restaurants and concepts in the Chicago area; $541.2M revenue in 2025",
-      "Appeals to the Sky's largest fan demographic and has a large social following",
-      "Turns game days into full-day Chicago outings"
+      "Games turn into business: full-day outings drive restaurant traffic",
+      "LEY can cross-promote the Sky across its whole restaurant network",
+      "Builds long-term customers for LEY"
     ],
+    stats: [
+      { stat: "$541.2M", text: "LEY revenue in 2025" },
+      { stat: "65", text: "LEY restaurants and concepts in the Chicago area" },
+      { stat: "1.9M", text: "Sky followers across all platforms" },
+      { stat: "9,073", text: "Sky fans per game in 2025" }
+    ],
+    partnerRisks: [],
     activations: [
       "\"Official Restaurant Partner of the Chicago Sky\"",
+      "On- and off-court LEY promotions",
       "Sky promotions inside LEY restaurants (table tents, social posts)",
-      "Full-day experience packages: dinner plus the game",
-      "Models: Ravens x Atlas Restaurant Group, Sounders FC x Consolidated Restaurant Group"
+      "Full-day experience packages: dinner plus the game"
     ],
-    risks: [],
-    themes: ["gameday"]
+    activationRisks: [],
+    examples: [
+      "Ravens x Atlas Restaurant Group (Purple Friday kickoff party)",
+      "Sounders FC x Consolidated Restaurant Group (fan promotions)",
+      "Savannah Bananas x Heartland Restaurant Group (fan experiences, in-game promotions)"
+    ]
   },
   {
     id: "bmw",
@@ -99,21 +123,26 @@ const RECS = [
     gap: "Auto (no current auto partner found)",
     summary: "Luxury auto partner tied to youth development, modeled on BMW's Evans Scholars program.",
     why: [
-      "Transportation is described as a top industry in the Chicago area (300K+ jobs)",
-      "BMW values line up with the Sky's: luxury, community, impact",
-      "Youth focus: the BMW-backed Evans Scholars program supports 1,260 students at 27 universities",
-      "CarMax has partnered directly with four WNBA teams since 2020"
+      "Chicago is a metro area where transportation matters; it's described as the region's second most important industry",
+      "BMW's values line up with the Sky's: luxury, community, impact",
+      "BMW's dedication to youth programs and its transparency rating fit the Sky Foundation"
+    ],
+    stats: [
+      { stat: "1,260", text: "Evans Scholars at 27 universities, backed by BMW" },
+      { stat: "300K+", text: "transportation jobs in the Chicago area" },
+      { stat: "4", text: "WNBA teams CarMax has partnered with since 2020, a comparable auto sponsor" },
+      { stat: "2 in 5", text: "attend sports theme nights, per research the team cited" }
+    ],
+    partnerRisks: [
+      { risk: "Unclear whether the Sky's earlier Illinois Ford Dealers deal is still active; Progressive's newer deal replaced the Ford logo on the court" }
     ],
     activations: [
       "A BMW-sponsored \"Driven to Dream\" theme night",
-      "A youth program modeled on BMW's Evans Scholars work",
+      "A youth program modeled on BMW's Evans Scholars golf program",
       "Players driving BMW vehicles"
     ],
-    risks: [
-      "Unclear whether the Sky's earlier Illinois Ford Dealers deal is still active",
-      "Progressive's newer deal replaced the Ford logo on the court"
-    ],
-    themes: ["youth"]
+    activationRisks: [],
+    examples: ["CarMax x WNBA and four WNBA teams"]
   },
   {
     id: "kendra",
@@ -123,18 +152,23 @@ const RECS = [
     gap: "Jewelry / fashion and women-owned business",
     summary: "Women-owned jewelry brand focused on affordability and women's and youth empowerment.",
     why: [
-      "Women-owned business; the Sky has few women-owned sponsors",
-      "Brand values: family, affordability, women and youth empowerment",
+      "Women-owned business, founded in 2002; the Sky has few women-owned sponsors",
+      "Brand values: affordability, women and youth empowerment, giving back",
       "Chicago has an established jewelry market (Jeweler's Row)",
-      "WNBA fans are marketed to as fashion-forward"
+      "Jewelry is described as Chicago's 8th most important industry"
     ],
+    stats: [
+      { stat: "45%", text: "sales boost for a similar jewelry brand after a women's sports program" },
+      { stat: "$70M", text: "donated by Kendra Scott since 2010" }
+    ],
+    partnerRisks: [],
     activations: [
       "\"Styled by Kendra Scott\" player tunnel fits",
       "Women's entrepreneurship events",
       "Jewelry-making workshops for kids near or at the arena on game days"
     ],
-    risks: [],
-    themes: ["women", "youth"]
+    activationRisks: [],
+    examples: ["Gorjana's women's sports ambassador program"]
   },
   {
     id: "umg",
@@ -144,20 +178,27 @@ const RECS = [
     gap: "Music (building on the existing REPUBLIC Collective partnership)",
     summary: "Major label partner that expands the Sky's 2025 REPUBLIC Collective music partnership.",
     why: [
-      "Chicago ranks No. 4 for concerts, with about $367M in gross ticket sales",
-      "Builds on the REPUBLIC Collective x Sky partnership announced in 2025",
-      "Alignment themes: connection, representation, creativity"
+      "Builds on the industry-first REPUBLIC Collective x Sky partnership from September 2025",
+      "Alignment themes: connection, representation, creativity",
+      "Chicago's music history and big local streaming audiences"
+    ],
+    stats: [
+      { stat: "No. 4", text: "Chicago's rank among U.S. concert markets ($367M gross)" },
+      { stat: "+21.85%", text: "growth in Chicago concert ticket sales" },
+      { stat: "3 years", text: "in a row the Aces and Wings sold out season ticket memberships" }
+    ],
+    partnerRisks: [
+      { risk: "Artist controversies could reflect on the Sky", response: "A YouGov survey found 46% of consumers don't change their habits when a celebrity becomes controversial, and 20% engage more." }
     ],
     activations: [
       "Courtside seat sections for UMG artists",
       "Package deals bundling albums with season tickets",
       "Focus on local Chicago artists"
     ],
-    risks: [
-      "Artist controversies could reflect on the Sky",
-      "Rights negotiations (the team suggests focusing on local artists to avoid them)"
+    activationRisks: [
+      { risk: "Music rights negotiations", response: "Focusing on local artists avoids them." }
     ],
-    themes: ["music", "gameday"]
+    examples: ["Aces and Wings premium packages selling out"]
   },
   {
     id: "kumon",
@@ -167,19 +208,24 @@ const RECS = [
     gap: "Youth learning",
     summary: "Learning-center partner that rewards kids' schoolwork with Sky game tickets.",
     why: [
-      "100+ centers and 254,000+ U.S. students",
-      "Already the NY Rangers' first \"Official Learning Center\"",
-      "Fits the Sky's youth value"
+      "Fits the Sky's youth value",
+      "Already has a pro sports partnership to point to"
+    ],
+    stats: [
+      { stat: "100+", text: "Kumon centers" },
+      { stat: "254,000+", text: "U.S. Kumon students" },
+      { stat: "1st", text: "\"Official Learning Center\" of the NY Rangers" }
+    ],
+    partnerRisks: [
+      { risk: "Centers are individually owned and operated" },
+      { risk: "Budget isn't disclosed" }
     ],
     activations: [
       "\"Sky-High Raffle\": kids earn one raffle ticket for every 10 math assignments or every book read",
       "Five winners drawn for Sky game tickets"
     ],
-    risks: [
-      "Centers are individually owned and operated",
-      "Budget isn't disclosed"
-    ],
-    themes: ["youth"]
+    activationRisks: [],
+    examples: ["Kumon x NY Rangers"]
   },
   {
     id: "athletico",
@@ -193,15 +239,17 @@ const RECS = [
       "Fills the Sky's injury-care sponsor gap",
       "Fits the Sky's physical activity value"
     ],
+    stats: [],
+    partnerRisks: [
+      { risk: "Athletico already has many partnerships" }
+    ],
     activations: [
       "\"SkyHigh Recovery\" exclusive recovery zone at Sky Town",
       "In-game treatment at Wintrust Arena",
       "Player wellness and performance support"
     ],
-    risks: [
-      "Athletico already has many partnerships"
-    ],
-    themes: ["health"]
+    activationRisks: [],
+    examples: []
   },
   {
     id: "parks",
@@ -215,14 +263,16 @@ const RECS = [
       "Flexible and creative",
       "Fits the Sky's community-building value"
     ],
+    stats: [],
+    partnerRisks: [
+      { risk: "Limited resources and capacity" }
+    ],
     activations: [
       "Youth cricket day camp at Warren Park with Sky players",
       "More camp types and more participants over time"
     ],
-    risks: [
-      "Limited resources and capacity"
-    ],
-    themes: ["youth", "community"]
+    activationRisks: [],
+    examples: []
   }
 ];
 
@@ -249,21 +299,9 @@ const AGREEMENTS = [
   }
 ];
 
-
 const CRITERIA = [
   { key: "cost", label: "Cost", hint: "5 = cheapest for the Sky to run" },
   { key: "revenue", label: "Revenue potential", hint: "5 = most likely to bring in money" },
   { key: "fit", label: "Fit", hint: "5 = best match for the Sky's brand, fans and current partners" },
   { key: "practicality", label: "Practicality", hint: "5 = easiest to actually carry out" }
-];
-
-
-// Market and league numbers the teams used to make their case.
-const MARKET_FACTS = [
-  { stat: "73%", text: "Increase in average WNBA game attendance, 2023 to 2026", team: 1 },
-  { stat: "$608M", text: "WNBA sponsor media value in the regular season, up 53.9% year over year", team: 2 },
-  { stat: "56.8M", text: "Visitors to Chicago in 2025, spending $21.5B", team: 1 },
-  { stat: "40%", text: "Of Sky ticket buyers come from outside Illinois", team: 1 },
-  { stat: "71%", text: "Of Sky ticket buyers are new to the WNBA", team: 1 },
-  { stat: "No. 4", text: "Chicago's rank among U.S. concert markets (about $367M gross)", team: 2 }
 ];

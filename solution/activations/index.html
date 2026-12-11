@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activations | Chicago Sky Finalist Ideas | Marcus Heppner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../tool.css">
+</head>
+<body>
+  <main class="wide">
+    <header class="slide-head">
+      <h1>Marcus Heppner</h1>
+      <p class="course-label">BMIS 235 · Final Project</p>
+    </header>
+
+    <h2 class="page-title">The solution: Chicago Sky Finalist Ideas</h2>
+    <p class="intro">What each partnership would look like on and off the court, as the finalists pitched it.</p>
+
+    <nav aria-label="Tool pages"><ul class="tool-tabs" id="tool-tabs"></ul></nav>
+
+    <section class="filters" aria-label="Filters">
+      <div class="filter-group">
+        <span class="filter-label">Finalist</span>
+        <div class="chips" id="team-filter"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Category</span>
+        <select id="cat-filter" aria-label="Category"><option value="all">All categories</option></select>
+      </div>
+      <p class="count" id="count"></p>
+    </section>
+
+    <section id="recs" class="recs" aria-live="polite"></section>
+
+    <div class="next" style="margin-top:24px">
+      <a class="back" href="../partners/">← Back to partners</a>
+      <a class="btn primary" href="../rate/">Next: rate &amp; rank →</a>
+    </div>
+    <a class="back" href="../../">← Back to home</a>
+  </main>
+
+  <footer><div class="inner">Marcus Heppner</div></footer>
+
+  <script src="../data.js"></script>
+  <script src="../common.js"></script>
+  <script>
+    renderTabs("activations", "../");
+
+    function card(r) {
+      const t = TEAMS[r.team];
+      const examples = r.examples.length
+        ? `<div class="block"><h4>Similar partnerships the team pointed to</h4>${listHTML(r.examples)}</div>` : "";
+      return `<article class="rec" id="rec-${r.id}">
+        <h3>${esc(r.brand)}</h3>
+        <div class="meta"><span class="tag team">${esc(t.label)}</span><span class="tag">${esc(r.category)}</span></div>
+        <div class="two-col">
+          <div class="block acts-big"><h4>Activation ideas</h4>${listHTML(r.activations)}</div>
+          <div class="block"><h4>Activation risks</h4>${riskListHTML(r.activationRisks)}</div>
+        </div>
+        ${examples}
+        <div class="card-links">
+          <a class="rate-link" href="../rate/#${r.id}">Rate ${esc(r.brand)} →</a>
+          <a class="more" href="../partners/#${r.id}">Why this partner →</a>
+        </div>
+      </article>`;
+    }
+
+    function render(f) {
+      const list = RECS.filter((r) => matches(r, f));
+      $("#recs").innerHTML = list.length ? list.map(card).join("") : `<p class="placeholder">No partners match these filters.</p>`;
+      $("#count").textContent = `Showing ${list.length} of ${RECS.length} partners`;
+    }
+
+    render(setupFilters(render));
+    flashTarget("rec-");
+    window.addEventListener("hashchange", () => flashTarget("rec-"));
+  </script>
+</body>
+</html>
