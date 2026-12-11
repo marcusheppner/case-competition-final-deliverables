@@ -39,7 +39,7 @@
     </section>
 
     <section class="section">
-      <h2>What each team found</h2>
+      <h2>The three finalists</h2>
       <div class="team-cols" id="team-cols"></div>
     </section>
 
@@ -80,16 +80,17 @@
     </tr>`).join("");
 
     $("#team-cols").innerHTML = [1, 2, 3].map((n) => {
-      const t = TEAMS[n], g = TEAM_GAPS[n];
+      const t = TEAMS[n];
       const picks = RECS.filter((r) => r.team === n)
         .map((r) => `<a class="linkchip" href="partners/#${r.id}">${esc(r.brand)}</a>`).join("");
+      const slides = t.slides
+        ? `<a class="rate-link" href="${t.slides}" target="_blank" rel="noopener">View their slides (PDF) →</a>`
+        : `<p class="muted" style="margin-top:14px">Slides coming soon.</p>`;
       return `<div class="team-col">
         <h3>${esc(t.label)}</h3>
         <p class="members">${esc(t.members)}</p>
-        <p>${esc(g.approach)}</p>
-        <h4>Gaps they found</h4>${listHTML(g.gaps)}
-        ${g.crowded.length ? `<h4>Already crowded</h4>${listHTML(g.crowded)}` : ""}
         <h4>Their picks</h4><div class="picks">${picks}</div>
+        ${slides}
       </div>`;
     }).join("");
 
