@@ -214,7 +214,8 @@ const RECS = [
     stats: [
       { stat: "100+", text: "Kumon centers" },
       { stat: "254,000+", text: "U.S. Kumon students" },
-      { stat: "1st", text: "\"Official Learning Center\" of the NY Rangers" }
+      { stat: "1st", text: "\"Official Learning Center\" of the NY Rangers" },
+      { text: "Youth is one of three categories Finalist 3 found under-represented in the Sky's current partner lineup" }
     ],
     partnerRisks: [
       { risk: "Centers are individually owned and operated" },
@@ -239,7 +240,10 @@ const RECS = [
       "Fills the Sky's injury-care sponsor gap",
       "Fits the Sky's physical activity value"
     ],
-    stats: [],
+    stats: [
+      { text: "Fitness is one of three categories Finalist 3 found under-represented in the Sky's current partner lineup" },
+      { text: "Finalist 3 counts healthcare as over-represented, but none of those partners covers injury care" }
+    ],
     partnerRisks: [
       { risk: "Athletico already has many partnerships" }
     ],
@@ -263,7 +267,11 @@ const RECS = [
       "Flexible and creative",
       "Fits the Sky's community-building value"
     ],
-    stats: [],
+    stats: [
+      { text: "Community is one of three categories Finalist 3 found under-represented in the Sky's current partner lineup" },
+      { text: "Ties directly to the Sky's mission: \"Enrich the lives of the Chicagoland community\"" },
+      { text: "Camps can grow over time: more camp types, more participants, Sky players on site" }
+    ],
     partnerRisks: [
       { risk: "Limited resources and capacity" }
     ],
