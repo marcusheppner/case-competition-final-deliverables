@@ -186,3 +186,19 @@ footer .inner {
 }
 
 .page-title { font-size: 1.5rem; margin: 0 0 18px; }
+
+/* GSCG logo, top right of every page */
+main { position: relative; }
+.gscg-logo {
+  position: absolute;
+  top: 36px;
+  right: 24px;
+  height: 64px;
+  width: auto;
+}
+.slide-head { padding-right: 80px; }
+@media (max-width: 640px) {
+  .gscg-logo { height: 44px; top: 30px; }
+  .slide-head { padding-right: 56px; }
+}
+@media print { .gscg-logo { height: 40px; } }
