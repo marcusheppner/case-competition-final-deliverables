@@ -1,5 +1,5 @@
 // Shared helpers for the three tool pages.
-const STORE_KEY = "sky-finalist-ratings-v1";
+const STORE_KEY = "sky-finalist-ratings-v2"; // v2: new criteria
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const $ = (sel) => document.querySelector(sel);
