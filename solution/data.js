@@ -161,7 +161,10 @@ const RECS = [
       { stat: "45%", text: "sales boost for a similar jewelry brand after a women's sports program" },
       { stat: "$70M", text: "donated by Kendra Scott since 2010" }
     ],
-    partnerRisks: [],
+    partnerRisks: [
+      { risk: "Lack of women-owned business sponsors", response: "Kendra Scott focuses on women in business." },
+      { risk: "Competition from current sports sponsors", response: "Kendra Scott is marketed to the many female WNBA fans." }
+    ],
     activations: [
       "\"Styled by Kendra Scott\" player tunnel fits",
       "Women's entrepreneurship events",
