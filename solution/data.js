@@ -309,7 +309,8 @@ const AGREEMENTS = [
 
 const CRITERIA = [
   { key: "fit", label: "Brand fit", short: "Brand fit", question: "Does this partner match who the Sky is: its values, mission and image?" },
-  { key: "fan", label: "Fan appeal", short: "Fan appeal", question: "Would Sky fans notice, care about and take part in this?" },
-  { key: "revenue", label: "Revenue potential", short: "Revenue", question: "Could this bring in meaningful sponsor money or ticket sales?" },
+  { key: "need", label: "Category need", short: "Category need", question: "Does this partner fill a sponsor category the Sky is actually missing or light in?" },
+  { key: "fan", label: "Fan appeal", short: "Fan appeal", question: "Would Sky fans and the wider Chicago audience notice, care about and take part in this?" },
+  { key: "value", label: "Value proposition", short: "Value prop.", question: "Is there a strong deal for both sides: real value for the partner, and meaningful sponsor money or ticket sales for the Sky?" },
   { key: "feasibility", label: "Feasibility", short: "Feasibility", question: "Can the Sky actually make this happen, given budget, staff, timing and current contracts?" }
 ];
