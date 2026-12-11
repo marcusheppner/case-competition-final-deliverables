@@ -1,0 +1,3 @@
+# Client version for the Chicago Sky: same pages as /solution/, shown without the class-project parts.
+/sky    /sky/    301
+/sky/*  /solution/:splat  200
