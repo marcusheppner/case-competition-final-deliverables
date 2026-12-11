@@ -191,6 +191,7 @@ const RECS = [
       { stat: "3 years", text: "in a row the Aces and Wings sold out season ticket memberships" }
     ],
     partnerRisks: [
+      { risk: "Building a meaningful connection to Chicago", response: "Lean into the DJ Ca$h era and artist collaborations." },
       { risk: "Artist controversies could reflect on the Sky", response: "A YouGov survey found 46% of consumers don't change their habits when a celebrity becomes controversial, and 20% engage more." }
     ],
     activations: [
