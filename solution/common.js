@@ -30,7 +30,7 @@ function flashTarget(prefix) {
 
 // Risks with the team's response underneath, where they gave one.
 function riskListHTML(items) {
-  if (!items.length) return `<p class="muted none">None listed in the deck.</p>`;
+  if (!items.length) return `<p class="muted none">None listed.</p>`;
   return `<ul class="risks">${items.map((x) => `<li>${esc(x.risk)}${
     x.response ? `<div class="response"><span>Team's response:</span> ${esc(x.response)}</div>` : ""
   }</li>`).join("")}</ul>`;
