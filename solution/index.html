@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // Client version: the same pages served under /sky/ hide the class-project parts.
+    if (location.pathname.startsWith("/sky")) document.documentElement.classList.add("sky");
+  </script>
   <title>Findings | Chicago Sky Finalist Ideas | Marcus Heppner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,12 +16,16 @@
 </head>
 <body>
   <main class="wide">
-    <header class="slide-head">
+    <header class="slide-head class-only">
       <h1>Marcus Heppner</h1>
       <p class="course-label">BMIS 235 · Final Project</p>
     </header>
+    <header class="slide-head sky-only">
+      <p class="course-label">Chicago Sky × GSCG Case Competition</p>
+      <h1>Finalist Partner Ideas</h1>
+    </header>
 
-    <h2 class="page-title">The solution: Chicago Sky Finalist Ideas</h2>
+    <h2 class="page-title class-only">The solution: Chicago Sky Finalist Ideas</h2>
     <p class="intro">The three case competition finalists pitched nine partners. Start with what the teams found, look at each partner and its activations, then rate and rank them.</p>
 
     <nav aria-label="Tool pages">
@@ -45,13 +53,14 @@
     </section>
 
     <div class="next">
-      <a class="back" href="../">← Back to home</a>
+      <a class="back class-only" href="../">← Back to home</a>
       <a class="btn primary" href="partners/">Next: the partners →</a>
     </div>
   </main>
 
   <footer>
-    <div class="inner">Marcus Heppner</div>
+    <div class="inner class-only">Marcus Heppner</div>
+    <div class="inner sky-only">Prepared by Gonzaga Sport Consulting Group</div>
   </footer>
 
   <script src="data.js"></script>
@@ -85,6 +94,9 @@
     };
     $("#agreements").innerHTML = AGREEMENTS.map((n) => note(n, "agree")).join("");
 
+  </script>
+  <script>
+    if (document.documentElement.classList.contains("sky")) document.title = "Findings | Chicago Sky Finalist Partner Ideas";
   </script>
 </body>
 </html>

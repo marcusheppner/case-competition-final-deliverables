@@ -410,3 +410,8 @@ th .tip { border-bottom-color: var(--sky-yellow); }
 .rate-row.picking .keep input { display: inline-block; flex: 0 0 auto; margin-top: 2px; }
 .pick-note { display: none; font-size: 0.8rem; color: #5A6775; margin: 6px 0 0; }
 .rate-row.picking .pick-note { display: block; }
+
+/* Class version vs. client (/sky/) version */
+.sky-only { display: none; }
+html.sky .sky-only { display: block; }
+html.sky .class-only { display: none !important; }
