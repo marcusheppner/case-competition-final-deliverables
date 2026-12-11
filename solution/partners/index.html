@@ -53,15 +53,17 @@
     function card(r) {
       const t = TEAMS[r.team];
       const stats = r.stats.length
-        ? `<div class="mini-stats">${r.stats.map((s) => `<div class="mini-stat"><div class="big">${esc(s.stat)}</div><p>${esc(s.text)}</p></div>`).join("")}</div>`
-        : `<p class="muted none">No specific numbers in the deck.</p>`;
+        ? `<div class="mini-stats">${r.stats.map((s) => s.stat
+          ? `<div class="mini-stat"><div class="big">${esc(s.stat)}</div><p>${esc(s.text)}</p></div>`
+          : `<div class="mini-stat point"><p>${esc(s.text)}</p></div>`).join("")}</div>`
+        : `<p class="muted none">No supporting research in the deck.</p>`;
       return `<article class="rec" id="rec-${r.id}">
         <h3>${esc(r.brand)}</h3>
         <div class="meta"><span class="tag team">${esc(t.label)}</span><span class="tag">${esc(r.category)}</span></div>
         <p class="members">${esc(t.members)}</p>
         <p class="summary">${esc(r.summary)}</p>
         <p class="gap"><strong>Gap it fills:</strong> ${esc(r.gap)}</p>
-        <div class="block"><h4>Key numbers</h4>${stats}</div>
+        <div class="block"><h4>Key research</h4>${stats}</div>
         <div class="two-col">
           <div class="block"><h4>Why this partner</h4>${listHTML(r.why)}</div>
           <div class="block"><h4>Partner risks</h4>${riskListHTML(r.partnerRisks)}</div>
