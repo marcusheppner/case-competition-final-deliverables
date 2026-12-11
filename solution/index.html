@@ -26,11 +26,17 @@
     </header>
 
     <h2 class="page-title class-only">The solution: Chicago Sky Finalist Ideas</h2>
-    <p class="intro">The three case competition finalists pitched nine partners. Start with what the teams found, look at each partner and its activations, then rate and rank them.</p>
+    <div class="glance-strip" id="glance-strip"></div>
+    <p class="intro">The three case competition finalists pitched nine partners. Read the key takeaways, review each partner and its activations, then rate and rank them. Takes about 10 minutes.</p>
 
     <nav aria-label="Tool pages">
       <ul class="tool-tabs" id="tool-tabs"></ul>
     </nav>
+
+    <section class="section">
+      <h2>Key takeaways</h2>
+      <div class="agree-grid" id="agreements"></div>
+    </section>
 
     <section class="section">
       <h2>The nine recommendations at a glance</h2>
@@ -45,11 +51,6 @@
     <section class="section">
       <h2>The three finalists</h2>
       <div class="team-cols" id="team-cols"></div>
-    </section>
-
-    <section class="section">
-      <h2>Where the teams agree</h2>
-      <div class="agree-grid" id="agreements"></div>
     </section>
 
     <div class="next">
@@ -67,6 +68,11 @@
   <script src="common.js"></script>
   <script>
     renderTabs("findings", "");
+    $("#glance-strip").innerHTML = [
+      [Object.keys(TEAMS).length, "finalists"],
+      [RECS.length, "partners"],
+      [new Set(RECS.map((r) => r.category)).size, "categories"]
+    ].map(([n, l]) => `<span><strong>${n}</strong> ${l}</span>`).join('<span class="dot">·</span>');
     $("#glance tbody").innerHTML = RECS.map((r) => `<tr>
       <td><a href="partners/#${r.id}">${esc(r.brand)}</a></td>
       <td>${esc(r.category)}</td>
