@@ -56,7 +56,7 @@
         ? `<div class="mini-stats">${r.stats.map((s) => s.stat
           ? `<div class="mini-stat"><div class="big">${esc(s.stat)}</div><p>${esc(s.text)}</p></div>`
           : `<div class="mini-stat point"><p>${esc(s.text)}</p></div>`).join("")}</div>`
-        : `<p class="muted none">No supporting research in the deck.</p>`;
+        : `<p class="muted none">None listed.</p>`;
       return `<article class="rec" id="rec-${r.id}">
         <h3>${esc(r.brand)}</h3>
         <div class="meta"><span class="tag team">${esc(t.label)}</span><span class="tag">${esc(r.category)}</span></div>
