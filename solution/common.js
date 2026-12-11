@@ -4,7 +4,6 @@ const STORE_KEY = "sky-finalist-ratings-v1";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const $ = (sel) => document.querySelector(sel);
 const recById = (id) => RECS.find((r) => r.id === id);
-const flagsFor = (id) => CONFLICTS.filter((c) => (c.recs || []).includes(id));
 const listHTML = (items) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
 
 function loadState() {

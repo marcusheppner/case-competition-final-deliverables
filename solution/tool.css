@@ -316,3 +316,9 @@ tr.top td { background: #FFF6CC; }
 @media print {
   .tool-tabs, .legend, .rate-list { display: none !important; }
 }
+
+/* Findings: agreement cards side by side */
+.agree-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.agree-grid .note { margin: 0; }
+
+.linkchip { white-space: nowrap; display: inline-block; }

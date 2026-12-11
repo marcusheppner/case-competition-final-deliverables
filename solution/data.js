@@ -249,32 +249,6 @@ const AGREEMENTS = [
   }
 ];
 
-// Where the teams' research doesn't line up. Worth checking before deciding.
-const CONFLICTS = [
-  {
-    title: "Is there already a music partner?",
-    detail: "Finalist 1 and Finalist 2's category slide both show no music partner, but Finalist 2's own UMG pitch builds on a REPUBLIC Collective x Sky music partnership announced in 2025.",
-    recs: ["spotify", "umg"]
-  },
-  {
-    title: "How many partners are in each category?",
-    detail: "Finalist 1 counts 6 food & beverage partners; Finalist 2 counts 4. Finalist 1 counts 1 healthcare partner; Finalist 2 lists 2 (UChicago Medicine, Mamava). The teams sorted partners into different categories, so the counts aren't directly comparable."
-  },
-  {
-    title: "Is auto really an open category?",
-    detail: "Finalist 2 shows 0 auto partners, but its notes mention a multi-year Illinois Ford Dealers deal whose status is unclear.",
-    recs: ["bmw"]
-  },
-  {
-    title: "Crowded category, new pitch",
-    detail: "Finalist 1 calls food & beverage a crowded category, then pitches Lettuce Entertain You in it. Worth weighing against existing food partners.",
-    recs: ["ley"]
-  },
-  {
-    title: "Different viewership numbers",
-    detail: "Finalist 1 cites 1.37M viewers per regular-season game in 2026; Finalist 2 cites ESPN's 1.24M average. They measure different things (all games vs. one network), not an error."
-  }
-];
 
 const CRITERIA = [
   { key: "cost", label: "Cost", hint: "5 = cheapest for the Sky to run" },

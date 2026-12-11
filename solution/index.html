@@ -43,15 +43,9 @@
       <div class="team-cols" id="team-cols"></div>
     </section>
 
-    <section class="compare section">
-      <div>
-        <h2 class="block-title agree">Where the teams agree</h2>
-        <div id="agreements"></div>
-      </div>
-      <div>
-        <h2 class="block-title conflict">Where the research conflicts</h2>
-        <div id="conflicts"></div>
-      </div>
+    <section class="section">
+      <h2>Where the teams agree</h2>
+      <div class="agree-grid" id="agreements"></div>
     </section>
 
     <section class="section">
@@ -99,7 +93,6 @@
       return `<div class="note ${kind}"><h3>${esc(n.title)}</h3><p>${esc(n.detail)}</p>${chips}</div>`;
     };
     $("#agreements").innerHTML = AGREEMENTS.map((n) => note(n, "agree")).join("");
-    $("#conflicts").innerHTML = CONFLICTS.map((n) => note(n, "conflict")).join("");
 
     $("#stats").innerHTML = MARKET_FACTS.map((f) => `<div class="stat">
       <div class="big">${esc(f.stat)}</div>
