@@ -308,8 +308,8 @@ const AGREEMENTS = [
 ];
 
 const CRITERIA = [
-  { key: "cost", label: "Cost", hint: "5 = cheapest for the Sky to run" },
-  { key: "revenue", label: "Revenue potential", hint: "5 = most likely to bring in money" },
-  { key: "fit", label: "Fit", hint: "5 = best match for the Sky's brand, fans and current partners" },
-  { key: "practicality", label: "Practicality", hint: "5 = easiest to actually carry out" }
+  { key: "fit", label: "Brand fit", short: "Brand fit", question: "Does this partner match who the Sky is: its values, mission and image?" },
+  { key: "fan", label: "Fan appeal", short: "Fan appeal", question: "Would Sky fans notice, care about and take part in this?" },
+  { key: "revenue", label: "Revenue potential", short: "Revenue", question: "Could this bring in meaningful sponsor money or ticket sales?" },
+  { key: "feasibility", label: "Feasibility", short: "Feasibility", question: "Can the Sky actually make this happen, given budget, staff, timing and current contracts?" }
 ];
