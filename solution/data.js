@@ -3,7 +3,7 @@
 
 const TEAMS = {
   1: { label: "Finalist 1", members: "Noah Gaudiano, Matt Parker, Drew Stampfl", slides: "slides/finalist-1.pdf" },
-  2: { label: "Finalist 2", members: "Norah White, Bella Jasso", slides: null },
+  2: { label: "Finalist 2", members: "Norah White, Bella Jasso", slides: "slides/finalist-2.pdf" },
   3: { label: "Finalist 3", members: "Daphne Van Wey, Ella Firth, Alex Yousoofian", slides: "slides/finalist-3.pdf" }
 };
 
@@ -88,9 +88,7 @@ const RECS = [
       "Full-day experience packages: dinner plus the game",
       "Models: Ravens x Atlas Restaurant Group, Sounders FC x Consolidated Restaurant Group"
     ],
-    risks: [
-      "Finalist 1's own count lists food & beverage as an already crowded category (6 partners)"
-    ],
+    risks: [],
     themes: ["gameday"]
   },
   {
@@ -135,10 +133,7 @@ const RECS = [
       "Women's entrepreneurship events",
       "Jewelry-making workshops for kids near or at the arena on game days"
     ],
-    risks: [
-      "The 45% sales boost cited comes from a similar jewelry brand's women's sports program, not Kendra Scott",
-      "The team's own notes say the Chicago jewelry stats need strengthening"
-    ],
+    risks: [],
     themes: ["women", "youth"]
   },
   {

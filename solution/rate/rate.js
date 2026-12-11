@@ -19,8 +19,6 @@
     const t = TEAMS[r.team];
     const rt = state.ratings[r.id] || {};
     const s = scoreOf(r.id);
-    const flag = flagsFor(r.id).length
-      ? `<span class="flag-mini">⚠ Research conflict: see <a href="../partners/#${r.id}">details</a></span>` : "";
     const crits = CRITERIA.map((c) => {
       const btns = [1, 2, 3, 4, 5].map((n) =>
         `<button type="button" data-rec="${r.id}" data-crit="${c.key}" data-val="${n}" aria-pressed="${rt[c.key] === n}" aria-label="${esc(c.label)} ${n} of 5">${n}</button>`).join("");
@@ -34,7 +32,6 @@
         <p class="summary">${esc(r.summary)}</p>
         <p class="acts-title">Activation ideas</p>
         <ul class="acts">${r.activations.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
-        ${flag}
         <a class="more" href="../partners/#${r.id}">Full pitch, reasons and risks →</a>
       </div>
       <div class="rate-side">
