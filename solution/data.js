@@ -90,7 +90,7 @@ const RECS = [
     gap: "Restaurant group (no similar current partner)",
     summary: "Chicago restaurant group with 65 local concepts, positioned as the Sky's official restaurant partner.",
     why: [
-      "Described by the team as the largest privately held restaurant group in the country",
+      "The largest privately held restaurant group in the country",
       "Games turn into business: full-day outings drive restaurant traffic",
       "LEY can cross-promote the Sky across its whole restaurant network",
       "Builds long-term customers for LEY"
@@ -123,7 +123,7 @@ const RECS = [
     gap: "Auto (no current auto partner found)",
     summary: "Luxury auto partner tied to youth development, modeled on BMW's Evans Scholars program.",
     why: [
-      "Chicago is a metro area where transportation matters; it's described as the region's second most important industry",
+      "Transportation is the Chicago area's second most important industry",
       "BMW's values line up with the Sky's: luxury, community, impact",
       "BMW's dedication to youth programs and its transparency rating fit the Sky Foundation"
     ],
@@ -155,7 +155,7 @@ const RECS = [
       "Women-owned business, founded in 2002; the Sky has few women-owned sponsors",
       "Brand values: affordability, women and youth empowerment, giving back",
       "Chicago has an established jewelry market (Jeweler's Row)",
-      "Jewelry is described as Chicago's 8th most important industry"
+      "Jewelry is Chicago's 8th most important industry"
     ],
     stats: [
       { stat: "45%", text: "sales boost for a similar jewelry brand after a women's sports program" },
