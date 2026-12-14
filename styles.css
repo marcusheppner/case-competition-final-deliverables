@@ -218,3 +218,18 @@ main { position: relative; }
 
 /* Takeaways: written answers (not placeholder italics) */
 .prompt p.answer { font-style: normal; color: var(--sky-black); font-size: 1.02rem; }
+
+/* Home: landing layout — problem on the left, the two cards on the right (matches the deck structure) */
+.landing {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.landing .lines { margin: 0; }
+.landing .cards { grid-template-columns: 1fr; position: sticky; top: 20px; }
+.landing .card { padding: 26px 22px; }
+@media (max-width: 760px) {
+  .landing { grid-template-columns: 1fr; }
+  .landing .cards { position: static; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+}
