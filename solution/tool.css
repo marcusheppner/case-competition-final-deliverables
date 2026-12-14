@@ -421,3 +421,33 @@ html.sky .class-only { display: none !important; }
 @media (max-width: 640px) {
   .rate-side .crit { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* Findings: "How it works" box */
+.how-box {
+  background: var(--white);
+  border: 2px solid var(--sky-black);
+  border-radius: var(--radius);
+  padding: 20px 22px 16px;
+  margin: 0 0 24px;
+  box-shadow: 0 6px 0 var(--sky-yellow);
+}
+.how-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.how-head h2 { margin: 0; font-size: 1.35rem; }
+.how-time { font-weight: 800; font-size: 0.85rem; background: var(--sky-yellow); padding: 4px 12px; border-radius: 999px; }
+.how-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.how-steps a {
+  display: flex; flex-direction: column; gap: 4px; height: 100%;
+  padding: 14px; border-radius: 12px; background: var(--tint);
+  text-decoration: none; color: var(--sky-black); border: 2px solid transparent;
+}
+.how-steps a:hover, .how-steps a:focus-visible { border-color: var(--sky-blue); background: #E2EEFB; outline: none; }
+.how-n {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--sky-black); color: var(--sky-yellow); font-weight: 800; margin-bottom: 4px;
+}
+.how-steps strong { font-size: 1.05rem; }
+.how-steps span:not(.how-n) { font-size: 0.92rem; color: #3B4A5A; }
+.how-foot { margin: 12px 0 0; font-size: 0.9rem; color: #3B4A5A; }
+@media (max-width: 860px) { .how-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .how-steps { grid-template-columns: 1fr; } }
+@media print { .how-box { display: none; } }
