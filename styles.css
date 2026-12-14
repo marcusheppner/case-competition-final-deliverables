@@ -202,3 +202,16 @@ main { position: relative; }
   .slide-head { padding-right: 56px; }
 }
 @media print { .gscg-logo { height: 40px; } }
+
+/* Home: Did it work? */
+.did-it-work {
+  margin-top: 40px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--sky-yellow);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+}
+.did-it-work h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.did-it-work p { margin: 0 0 10px; }
+.did-it-work p:last-child { margin-bottom: 0; }
