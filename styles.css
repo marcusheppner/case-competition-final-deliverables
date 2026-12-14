@@ -215,3 +215,6 @@ main { position: relative; }
 .did-it-work h2 { margin: 0 0 8px; font-size: 1.25rem; }
 .did-it-work p { margin: 0 0 10px; }
 .did-it-work p:last-child { margin-bottom: 0; }
+
+/* Takeaways: written answers (not placeholder italics) */
+.prompt p.answer { font-style: normal; color: var(--sky-black); font-size: 1.02rem; }
