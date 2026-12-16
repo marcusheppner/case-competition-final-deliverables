@@ -453,3 +453,9 @@ html.sky .class-only { display: none !important; }
 @media (max-width: 860px) { .how-steps { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .how-steps { grid-template-columns: 1fr; } }
 @media print { .how-box { display: none; } }
+
+/* Class demo helper bar (hidden on /sky/) */
+.demo-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 16px; padding: 10px 14px; border: 2px dashed var(--sky-blue); border-radius: var(--radius); background: var(--white); }
+.demo-bar .muted { margin: 0; font-size: 0.88rem; }
+html.sky .demo-bar { display: none !important; }
+.actions a.btn { text-decoration: none; color: var(--sky-black); display: inline-flex; align-items: center; }
