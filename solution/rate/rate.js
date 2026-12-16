@@ -210,6 +210,24 @@
     renderRows(); renderRanked();
   });
 
+  // ----- example ratings (class demo only; the button is hidden on /sky/) -----
+  // The tester's ratings: brand fit, category need, fan appeal, value proposition, feasibility.
+  const EXAMPLE = {
+    bmw: [5, 5, 5, 5, 5], hyatt: [5, 5, 4, 5, 4], kendra: [5, 4, 5, 4, 5],
+    athletico: [5, 5, 4, 4, 5], umg: [4, 4, 5, 4, 5], kumon: [4, 4, 4, 5, 5],
+    ley: [4, 4, 4, 4, 4], spotify: [4, 4, 3, 4, 4], parks: [3, 3, 4, 4, 5]
+  };
+  const demoBtn = document.getElementById("load-example");
+  if (demoBtn) demoBtn.addEventListener("click", () => {
+    Object.entries(EXAMPLE).forEach(([id, vals]) => {
+      const r = entry(id);
+      CRITERIA.forEach((c, i) => { r[c.key] = vals[i]; });
+    });
+    saveState(state);
+    renderRows(); renderRanked();
+    document.getElementById("ranked-section").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   // ----- reviewer -----
   const reviewer = $("#reviewer");
   reviewer.value = state.reviewer || "";
