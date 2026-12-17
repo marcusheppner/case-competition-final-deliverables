@@ -1,12 +1,15 @@
-/* Chicago Sky palette: Sky Blue #418FDE, Radiant Yellow #FFCD00, Sky Black, white */
+/* GSCG brand palette (GSCG Brand Kit, Nov 2026).
+   Variable names are kept from the first version of the site:
+   --sky-black = Navy, --sky-yellow = Red accent, --sky-blue = GU Blue 30%, --tint = Cream. */
 :root {
-  --sky-blue: #418FDE;
-  --sky-blue-dark: #1F5F9E;   /* darker shade of Sky Blue, for readable text and links */
-  --sky-yellow: #FFCD00;
-  --sky-black: #111111;
+  --sky-blue: #B4BECA;        /* GU Blue 30%: borders, tags, quiet accents */
+  --sky-blue-dark: #14213D;   /* Navy: links and labels */
+  --sky-yellow: #E4002B;      /* Red: the accent, used sparingly */
+  --red-text: #BE0028;        /* deeper red for small red text on light backgrounds */
+  --sky-black: #14213D;       /* Navy: text, headlines, dark surfaces */
   --white: #FFFFFF;
-  --tint: #EEF5FC;            /* very light Sky Blue for backgrounds */
-  --line: #D6E4F2;
+  --tint: #F5F3EE;            /* Cream: page background */
+  --line: #DCD7CC;
   --radius: 14px;
 }
 
@@ -15,7 +18,7 @@
 html, body { margin: 0; padding: 0; }
 
 body {
-  font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--sky-black);
   background: var(--tint);
   line-height: 1.55;
@@ -219,3 +222,27 @@ main { position: relative; }
 /* Takeaways: written answers (not placeholder italics) */
 .prompt p.answer { font-style: normal; color: var(--sky-black); font-size: 1.02rem; }
 
+
+
+/* ---------- GSCG brand: type and accents ---------- */
+h1, h2, h3, .page-title, .card-title, .block-title, .section-label {
+  font-family: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1; }
+/* Header: short red bar above the headline (the brand's standard accent) */
+.slide-head { border-bottom: 2px solid var(--line); position: relative; padding-top: 18px; }
+.slide-head::before {
+  content: ""; position: absolute; top: 0; left: 0;
+  width: 64px; height: 6px; background: var(--sky-yellow);
+}
+.slide-head .course-label { color: var(--red-text); font-weight: 700; }
+.section-label { color: var(--white); }
+.line h2 { color: var(--sky-black); }
+.card:hover, .card:focus-visible { background: var(--sky-black); border-color: var(--sky-black); color: var(--white); }
+.card:hover .card-text, .card:focus-visible .card-text { color: var(--sky-blue); }
+.prompt p { font-style: normal; }
+.back:hover { color: var(--red-text); }
+footer { border-top-color: var(--sky-yellow); }
